@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bit & Pan - Tradición Digital</title>
+    <style>
+        :root {
+            --crema-fondo: #FAF6F0;
+            --crema-claro: #FFFFFF;
+            --cafe-oscuro: #3D2314;
+            --cafe-medio: #6F4E37;
+            --cafe-suave: #EAE2D5;
+            --texto-oscuro: #2B1A10;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--crema-fondo);
+            color: var(--texto-oscuro);
+            line-height: 1.6;
+        }
+
+        /* --- Header y Navegación --- */
+        header {
+            background-color: var(--crema-claro);
+            border-bottom: 2px solid var(--cafe-suave);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--cafe-oscuro);
+        }
+
+        .logo-icon {
+            font-size: 28px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--cafe-medio);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--cafe-oscuro);
+        }
+
+        .header-icons {
+            display: flex;
+            gap: 15px;
+            font-size: 18px;
+            cursor: pointer;
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .hero-content h1 {
+            font-size: 42px;
+            color: var(--cafe-oscuro);
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        .hero-content p {
+            font-size: 18px;
+            color: var(--cafe-medio);
+            margin-bottom: 30px;
+        }
+
+        .btn-primary {
+            background-color: var(--cafe-oscuro);
+            color: var(--crema-claro);
+            padding: 12px 25px;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--cafe-medio);
+        }
+
+        .hero-image-placeholder {
+            background-color: var(--cafe-suave);
+            height: 350px;
+            border-radius: 8px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border: 2px dashed var(--cafe-medio);
+            color: var(--cafe-oscuro);
+            font-weight: bold;
+            text-align: center;
+            padding: 20px;
+        }
+
+        /* --- Secciones Comunes --- */
+        section {
+            max-width: 1200px;
+            margin: 60px auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            font-size: 28px;
+            color: var(--cafe-oscuro);
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        /* --- Grid de Productos --- */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .product-card {
+            background-color: var(--crema-claro);
+            border: 1px solid var(--cafe-suave);
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+        }
+
+        .product-img-placeholder {
+            background-color: var(--crema-fondo);
+            height: 180px;
+            margin-bottom: 15px;
+            border-radius: 4px;
+            border: 1px dashed var(--cafe-medio);
+        }
+
+        .product-card h3 {
+            margin-bottom: 15px;
+            color: var(--cafe-oscuro);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            border: 2px solid var(--cafe-medio);
+            color: var(--cafe-medio);
+            padding: 8px 16px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--cafe-medio);
+            color: var(--crema-claro);
+        }
+
+        /* --- Sobre Nosotros --- */
+        .about-split {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        .about-box {
+            background-color: var(--crema-claro);
+            padding: 30px;
+            border-radius: 8px;
+            border: 1px solid var(--cafe-suave);
+        }
+
+        .about-box h3 {
+            color: var(--cafe-oscuro);
+            margin-bottom: 10px;
+        }
+
+        /* --- Cómo Funciona --- */
+        .steps-container {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            text-align: center;
+        }
+
+        .step-card {
+            background-color: var(--crema-claro);
+            padding: 20px;
+            border-radius: 8px;
+        }
+
+        .step-icon {
+            font-size: 24px;
+            margin-bottom: 10px;
+            display: inline-block;
+        }
+
+        /* --- Pie de Página --- */
+        footer {
+            background-color: var(--cafe-oscuro);
+            color: var(--crema-fondo);
+            padding: 40px 20px;
+            margin-top: 80px;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 40px;
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links a {
+            color: var(--crema-suave);
+            text-decoration: none;
+        }
+
+        .newsletter-form input[type="email"] {
+            padding: 10px;
+            width: 70%;
+            border: none;
+            border-radius: 4px 0 0 4px;
+        }
+
+        .newsletter-form button {
+            padding: 10px 15px;
+            background-color: var(--cafe-medio);
+            color: white;
+            border: none;
+            border-radius: 0 4px 4px 0;
+            cursor: pointer;
+        }
+
+        /* --- Responsivo (Móvil) --- */
+        @media (max-width: 768px) {
+            nav, .header-icons { display: none; }
+            .hero, .about-split, .steps-container, .footer-container {
+                grid-template-columns: 1fr;
+            }
+            .hero-image-placeholder { height: 200px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="nav-container">
+            <div class="logo">
+                <span class="logo-icon">🍞💻</span>
+                <span>Bit & Pan</span>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#inicio">Inicio</a></li>
+                    <li><a href="#tienda">Tienda</a></li>
+                    <li><a href="#nosotros">Sobre Nosotros</a></li>
+                    <li><a href="#contacto">Contacto</a></li>
+                    <li><a href="#blog">Blog</a></li>
+                </ul>
+            </nav>
+            <div class="header-icons">
+                <span>👤</span> <span>🛒</span> <span>🔍</span> </div>
+        </div>
+    </header>
+
+    <section class="hero" id="inicio">
+        <div class="hero-content">
+            <h1>La tradición artesanal, con la chispa digital.</h1>
+            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed diam nonummy nibh euismod nort ut labora.</p>
+            <button class="btn-primary">Ver Productos</button>
+        </div>
+        <div class="hero-image-placeholder">
+            IMAGEN DESTACADA:<br>PAN ARTESANAL + TOQUE DIGITAL
+        </div>
+    </section>
+
+    <section id="tienda">
+        <h2 class="section-title">Nuestras Creaciones</h2>
+        <div class="products-grid">
+            <div class="product-card">
+                <div class="product-img-placeholder"></div>
+                <h3>Pan de Masa Madre</h3>
+                <button class="btn-secondary">Añadir</button>
+            </div>
+            <div class="product-card">
+                <div class="product-img-placeholder"></div>
+                <h3>Croissants</h3>
+                <button class="btn-secondary">Añadir</button>
+            </div>
+            <div class="product-card">
+                <div class="product-img-placeholder"></div>
+                <h3>Pasteles Únicos</h3>
+                <button class="btn-secondary">Añadir</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="nosotros" class="about-split">
+        <div class="about-box">
+            <h3>Nuestra Historia: Masa Madre</h3>
+            <p>Aquí irá el relato de cómo combinamos las recetas tradicionales y el cuidado de nuestra masa madre con la eficiencia moderna.</p>
+        </div>
+        <div class="about-box">
+            <h3>Nuestra Tecnología: Pedidos Fáciles</h3>
+            <p>Explicación de cómo optimizamos tu experiencia para que ordenar tu pan fresco sea tan fácil como dar un par de clics.</p>
+        </div>
+    </section>
+
+    <section>
+        <h2 class="section-title">Cómo Funciona: Del Horno al Bit</h2>
+        <div class="steps-container">
+            <div class="step-card">
+                <span class="step-icon">🔍</span>
+                <h4>1. Explora</h4>
+            </div>
+            <div class="step-card">
+                <span class="step-icon">🛒</span>
+                <h4>2. Pide</h4>
+            </div>
+            <div class="step-card">
+                <span class="step-icon">👨‍🍳</span>
+                <h4>3. Preparamos</h4>
+            </div>
+            <div class="step-card">
+                <span class="step-icon">😊</span>
+                <h4>4. Disfruta</h4>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-container">
+            <div class="footer-links">
+                <h4>Mapa del Sitio</h4>
+                <ul>
+                    <li><a href="#">Términos</a></li>
+                    <li><a href="#">Redes Sociales</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Links</h4>
+                <ul>
+                    <li><a href="#">Contacto</a></li>
+                    <li><a href="#">Soporte</a></li>
+                </ul>
+            </div>
+            <div class="newsletter-form">
+                <h4>Newsletter</h4>
+                <input type="email" placeholder="Tu correo aquí">
+                <button type="button">Enviar</button>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
